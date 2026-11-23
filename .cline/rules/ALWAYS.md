@@ -16,7 +16,9 @@
        - MongoDB
        -  Python
 3. When you are directed to change product file—and not files used for Cline (./cline/*)—ONLY modify files placed within the root's "src" folder. This directory will contain all that is needed to launch the application.
-4. When you are directed to change files in ./cline, YOU MAY ONLY MODIFY FILES NOT WITHIN .cline/rules/*. Do not modify ALWAYS.md, as it is a persistent rule-set across various academic projects.
+4. When you are directed to change files in ./cline, YOU MAY ONLY MODIFY FILES THAT ARE NOT WITHIN THE .cline/rules/* DIRECTORY. Do not modify ALWAYS.md, as it is a persistent rule-set across various academic projects.
+5. Interacting between folders in src REQUIRES you to check their associated Architecture Decision record. The record will be named "ADR.md" under .cline.
+6. IF ASKED TO COPY FILES FROM A GITHUB REPOSITORY, attempt to download the github repository to the specified folder. Perform this by running a git clone command with the github repository's *.git url.
 
 ## DATA ACCESS RULEs
 1. Do not modify and do not rename any of the flat storage files. These files may contain sensitive data, which would violate FERPA and destroy the viability of the project.

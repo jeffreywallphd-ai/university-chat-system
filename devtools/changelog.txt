@@ -13,4 +13,11 @@ Features:
 - Size variants: sm, md, lg
 - Block width, loading state, disabled states
 - Full accessibility (focus-visible, sr-only text)
+
+######## Cline Edit 2026-11-20-.gitignore,devtools/changelog.txt
+2026-11-20: Fixed blocked push due to secret scanning ("Push cannot contain secrets")
+- Files edited: root .gitignore (new), devtools/changelog.txt
+- Prompt: Fix blocked push by specifying secret-containing files openly in .gitignore without using a variable
+- Date: 2026-11-20
+#### Cline Edit End
 - CSS transition animation (0.2s ease-in-out)
