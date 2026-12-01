@@ -68,6 +68,51 @@
 - Streaming: SSE on `POST /chat`
 - Auth: `X-API-Key` header for ingest endpoints (admin); chat is public
 
+## Where API Endpoints May Be Modified
+
+### Primary Definition — `/src/beven/` (FastAPI backend, AI-Chatbot)
+
+All REST and SSE endpoints are defined in **`src/beven/main.py`**:
+
+| Endpoint | Method | Line | Purpose |
+|----------|--------|------|---------|
+| `GET /` | GET | L36 | Serve the static UI / API root |
+| `GET /health` | GET | L44 | Health check |
+| `GET /highlights` | GET | L55 | Upcoming Michigan Tech events |
+| `GET /sources` | GET | L64 | List configured sources |
+| `POST /chat` | POST | L73 | Streaming chat via Server-Sent Events |
+| `POST /ingest` | POST | L83 | Ingest all configured sources (admin) |
+| `POST /ingest/{source_name}` | POST | L93 | Ingest a single source by name (admin) |
+| `GET /search` | GET | L102 | Vector search (Chroma/pgvector backend) |
+
+Supporting files where endpoint **behavior** (not just route declaration) can be modified:
+
+- **`src/beven/config.py`** — `settings` object, `SOURCES` list, `admin_api_key`, `stats()`
+- **`src/beven/events.py`** — `upcoming_events()`, `answer_about()`, `_stream_chat()` (SSE event generation)
+- **`src/beven/ingest.py`** — `ingest_all()`, `ingest_one()` (backend for `/ingest` endpoints)
+- **`src/beven/store.py`** / **`store_chroma.py`** / **`store_pg.py`** — `search()`, `list_texts()`, `upsert_doc()`, `prune_source()` (vector-store backing for `/search`)
+- **`src/beven/embed.py`** — `embed()` (embedding model used by RAG/chat)
+- **`src/beven/.env.example`** — environment variables (CORS origins, admin API key)
+
+### Alternative Backend — `src/mtu-assistant/app/main.py`
+
+A second FastAPI app exposing the same endpoint contract (`/`, `/health`, `/highlights`, `/sources`, `/search`, `/chat`, `/ingest`). Modify here only if the architecture is switched to the MTU assistant backend.
+
+### Client-Side Consumption — `/src/jkamaryt/` (SwiftUI client)
+
+Endpoints are consumed (and may require client updates if signatures change) in:
+
+- **`LociStoaDEV/APIClient.swift`** — REST calls (`URLSession` + `JSONDecoder`)
+- **`LociStoaDEV/SSEClient.swift`** — SSE streaming for `POST /chat`
+- **`LociStoaDEV/ChatView.swift`** — renders conversation from streamed events
+
+### Communication Layer Notes
+
+- REST endpoints: JSON over HTTP (both GET and POST)
+- Streaming: SSE on `POST /chat` (`text/event-stream`)
+- Auth: `X-API-Key` header for `/ingest` admin endpoints; chat is public
+- CORS is configured in `src/beven/main.py` via `allow_origins=["*"]`
+
 ## Next Steps
 
 1. **Stand up Beven backend** on a local machine / Docker host:
@@ -84,4 +129,4 @@
 
 ---
 
-*Assessment date: 2026-11-11 · Source repos: `bmpofu-create/AI-Chatbot`, `Jkamaryt/LociStoaDEV`*
+*Assessment date: 2026-12-01 · Source repos: `bmpofu-create/AI-Chatbot`, `Jkamaryt/LociStoaDEV`*

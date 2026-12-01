@@ -21,3 +21,10 @@ Features:
 - Date: 2026-11-20
 #### Cline Edit End
 - CSS transition animation (0.2s ease-in-out)
+
+######## Cline Edit 2026-12-01-COMM.md
+2026-12-01: Added "Where API Endpoints May Be Modified" section to COMM.md
+- Files edited: COMM.md
+- Prompt: make additional notes about where the API endpoints may be modified
+- Date: 2026-12-01
+#### Cline Edit End
