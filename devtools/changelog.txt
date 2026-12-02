@@ -28,3 +28,11 @@ Features:
 - Prompt: make additional notes about where the API endpoints may be modified
 - Date: 2026-12-01
 #### Cline Edit End
+
+######## Cline Edit 2026-12-01-DESIGN.md
+2026-12-01: Added full "DESIGN.md" document to src/jkamaryt/LociStoaDEV/DESIGN.md
+- Files edited: src/jkamaryt/LociStoaDEV/DESIGN.md
+- Prompt: create a new markdown document named DESIGN.md under jack kamaryt folder
+- Date: 2026-12-01
+
+#### Cline Edit End
