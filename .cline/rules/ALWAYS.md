@@ -6,7 +6,7 @@
 
 ## CODING
 ### CODING ENVIRONMENT 
-1. Assume that you are operating on a Windows machine, using Windows-compatible commands (i.e. think PowerShell) This means being careful with quote formatting.
+1. Assume that you are operating on a Windows machine, using Windows-compatible commands and coding syntax that deals with system calls (i.e. think PowerShell) This means being careful with quote formatting, escape sequences, new lines, and other formatting errors.
 
 ## CODING  DEVELOPMENT
 1. If you want to use a language or technology before coding, please CHECK the tech stack list below this item AND, if the technology or language is not within the tech stack, ask before writing the code in the new language or technology.

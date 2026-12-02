@@ -1,6 +1,6 @@
-# DESIGN.md — LociStoaDEV Client Architecture
+# DESIGN.md ï¿½ LociStoaDEV Client Architecture
 
-> Draft document — content pending refinement.
+> Draft document ï¿½ content pending refinement.
 
 ## 1. Purpose and Scope
 
@@ -25,13 +25,13 @@ This document describes the architecture of the LociStoaDEV client folder: its c
 | **Foundation** | `Date`, `UUID`, `SecureField`, `ColorPicker`, `DatePicker` | To-do item models, admin PIN entry, branding color pickers |
 | **Secure Storage** | Keychain (planned) | Admin `X-API-Key` storage for ingest endpoints (per COMM.md) |
 | **Platforms** | iOS / macOS | `#if os(iOS)` conditional compilation blocks |
-| **Backend Target** | FastAPI (AI-Chatbot / Beven) | `src/beven/main.py` — REST + SSE endpoints consumed by client |
+| **Backend Target** | FastAPI (AI-Chatbot / Beven) | `src/beven/main.py` ï¿½ REST + SSE endpoints consumed by client |
 | **Vector DB (backend)** | Chroma / pgvector | Backend-only; client does not access directly |
 
 ## 2. Entry Point
 
-- `MyApp.swift` — SwiftUI app entry (`@main struct MyApp: App`) hosting `ContentView()`.
-- `ContentView.swift` — root view hosting a `TabView` with tabs:
+- `MyApp.swift` ï¿½ SwiftUI app entry (`@main struct MyApp: App`) hosting `ContentView()`.
+- `ContentView.swift` ï¿½ root view hosting a `TabView` with tabs:
   - `HomeView()` (referenced; file not yet present in folder)
   - `ScheduleView()`
   - `MapView()`
@@ -40,14 +40,14 @@ This document describes the architecture of the LociStoaDEV client folder: its c
 
 ## 3. Planned View Components
 
-- `ChatView.swift` — chatbot conversation view (planned; consumed `SSEClient` events).
-- `AdminSettingsView.swift` — admin PIN authentication + tenant branding color pickers.
-- `ScheduleView.swift` — upcoming classes UI.
-- `ToDoList.swift` / `AddItemView.swift` — task management UI (in-memory model usage).
-- `MapView.swift` / `MapImageView.swift` — campus map views.
-- `CareerFairView.swift` — career fair information UI.
-- `CommonLinksView.swift` — quick links UI.
-- `ButtonStyles.swift` — custom SwiftUI `ButtonStyle`s (primary, secondary, bordered).
+- `ChatView.swift` ï¿½ chatbot conversation view (planned; consumed `SSEClient` events).
+- `AdminSettingsView.swift` ï¿½ admin PIN authentication + tenant branding color pickers.
+- `ScheduleView.swift` ï¿½ upcoming classes UI.
+- `ToDoList.swift` / `AddItemView.swift` ï¿½ task management UI (in-memory model usage).
+- `MapView.swift` / `MapImageView.swift` ï¿½ campus map views.
+- `CareerFairView.swift` ï¿½ career fair information UI.
+- `CommonLinksView.swift` ï¿½ quick links UI.
+- `ButtonStyles.swift` ï¿½ custom SwiftUI `ButtonStyle`s (primary, secondary, bordered).
 
 ## 4. Key Design Decisions
 
@@ -57,7 +57,7 @@ This document describes the architecture of the LociStoaDEV client folder: its c
 - Event format: `data: {json}\n\n` parsed manually; each event type mapped to a Swift enum (`ChatEvent`).
 
 ### 4.2 Public Chat, Admin-Ingest Auth
-- **`POST /chat`** is **public** — no auth required. Simplifies UI flow; anyone can start a conversation.
+- **`POST /chat`** is **public** ï¿½ no auth required. Simplifies UI flow; anyone can start a conversation.
 - **`POST /ingest`**, **`POST /ingest/{name}`** require `X-API-Key` header. Client adds this conditionally based on user role/settings.
 - Split auth model defined in `COMM.md` and enforced via `Depends(require_admin)` in `main.py`.
 
@@ -66,12 +66,12 @@ This document describes the architecture of the LociStoaDEV client folder: its c
 - Backend may evolve (add sources, change event types) without recompiling iOS app, as long as JSON schema stays compatible.
 
 ### 4.4 CORS Configuration
-- Backend: `src/beven/main.py` lines 28–33 sets `allow_origins=["*"]`.
+- Backend: `src/beven/main.py` lines 28ï¿½33 sets `allow_origins=["*"]`.
 - Client: mobile apps don't use CORS; backend permits all origins.
 - If backend switches to restricted origins, adjust client base URL accordingly.
 
 ---
-
+ 
 ## 5. File Summary (`src/jkamaryt/LociStoaDEV/`)
 
 | File | Role |
