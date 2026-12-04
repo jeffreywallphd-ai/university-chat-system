@@ -1,1 +1,0 @@
-"""NovusPal API package."""

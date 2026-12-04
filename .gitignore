@@ -1,6 +1,6 @@
 ######## Cline Edit 2026-11-20-.gitignore,devtools/changelog.txt
 # Files that contain secrets — listed explicitly (no wildcard/variable pattern such as .env)
-devtools/Doorman/.env
+devtools/common/Doorman/.env
 
 # Node.js dependencies
 node_modules/
