@@ -2,7 +2,6 @@
 
 # GITHUB
 1. !!!NEVER DELETE FILES WITHOUT ASKING THE USER FIRST!!!
-2. !!!NEVER RUN
 
 ## LOGGING
 1. If you edit any files, place this marker before the code change "######## Cline Edit [DATE]-[FILES]" and after the code change "#### Cline Edit End". Ensure that you change the text of [DATE] to today's date AND ensure that you change [FILES] to the list of all the files you intend to change.
