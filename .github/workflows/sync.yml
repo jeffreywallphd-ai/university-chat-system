@@ -74,6 +74,9 @@ jobs:
             .github/copilot-instructions.md
             .github/workflows/sync.yml
             .github/workflows/sync.yaml
+
+            devtools/common/*
+
             README.md
         shell: bash
         run: |
