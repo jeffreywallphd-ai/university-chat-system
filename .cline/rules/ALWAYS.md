@@ -17,14 +17,8 @@
 1. !!!NEVER DELETE FILES WITHOUT ASKING THE USER FIRST! THIS IS REALLY IMPORTANT FOR ENV, YML, YAML, AND GITIGNORE FILES!!!
 2. If you want to use a language or technology before coding, please CHECK the tech stack list below this item AND, if the technology or language is not within the tech stack, ask before writing the code in the new language or technology.
 3. Tech-Stack:
-   - Context: Here are all the technologies you'll need context for, depending on the function of the program for which you are coding:
-   - Front-end: User-facing UI:  
-       - React.js
-       - Typescript
-       - API List
-   - Back-end: Database
-       - MongoDB
-       -  Python
+   - You will find the technology stack for a project within the src folder within a markdown file DESIGN.md under the respective src subfolder.
+   - You will find integration information / architecture under the documentation folder.
 4. When you are directed to change product file—and not files used for Cline (./cline/*)—ONLY modify files placed within the root's "src" folder. This directory will contain all that is needed to launch the application.
 5. When you are directed to change files in ./cline, YOU MAY ONLY MODIFY FILES THAT ARE NOT WITHIN THE .cline/rules/* DIRECTORY. Do not modify ALWAYS.md, as it is a persistent rule-set across various academic projects.
 6. Interacting between folders in src REQUIRES you to check their associated Architecture Decision record. The record will be named "ADR.md" under .cline.
